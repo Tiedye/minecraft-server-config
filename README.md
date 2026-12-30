@@ -9,6 +9,20 @@ The image tag is mutable; set `MC_IMAGE` to a verified digest to pin it too.
 by default (`MC_EULA=TRUE`). Read and accept it before running the server. Set
 `MC_EULA=FALSE` to prevent startup instead.**
 
+## Distant Horizons and the Prism client pack
+
+Distant Horizons **3.5.0-26.4.1** is now part of the server's pinned base mods.
+The [client folder](client/README.md) contains the matching five-mod client pack,
+Prism installation instructions and a reproducible `.mrpack` builder. Download
+[client-v1.0.0](https://github.com/Tiedye/minecraft-server-config/releases/tag/client-v1.0.0)
+from GitHub Releases and import its mrpack in Prism. The initial client pack is
+a pre-release pending a real graphical launch/join test.
+
+**Already running this server?** Follow the [DH rollout guide](docs/DISTANT_HORIZONS.md):
+back up before pulling, then use `docker compose up -d --force-recreate mc`.
+A changed mod manifest alone does not restart an existing container.
+All host-local settings and persistent storage remain unchanged.
+
 ## Start
 
 Requires Docker Engine with a modern Docker Compose plugin. Bash is needed only
@@ -101,6 +115,7 @@ interpolation is configured; use shell variables, `--env-file`, or
 | FerriteCore | 9.0.0-fabric | Memory optimization |
 | spark | 1.10.203-fabric | Profiling |
 | Chunky | 1.5.123, Fabric build | On-demand chunk pre-generation |
+| Distant Horizons | 3.5.0-26.4.1 | Distant terrain data for matching DH clients |
 
 `mods/base.txt` contains **exact Modrinth version IDs**, not moving `latest`
 selectors. `versions.lock.json` records human-readable versions and upstream
@@ -125,9 +140,9 @@ previously downloaded Modrinth mods. This does not undo any world changes;
 retain a pre-experiment backup. Extra mods also require explicitly specifying
 all their dependencies because automatic dependency downloads are disabled.
 
-Voxy/LOD streaming and unofficial Voxy ports are intentionally not installed.
-They are a separate client/server compatibility decision, not part of the core
-optimization stack. No client renderer is needed to run this server.
+Distant Horizons LOD streaming is included; Voxy and unofficial Voxy bridges are
+not installed. Clients without DH can still join normally. Sodium and Mod Menu
+belong only in the separate client pack, not on this dedicated server.
 
 ## Main options
 
@@ -220,9 +235,9 @@ force-added, and previously committed files remain in Git history. Review
 `git diff --cached` before publishing changes. Never post unredacted server
 properties, backups or diagnostic output in public issues.
 
-The GitHub Actions workflow validates configuration only. It does not deploy or
-boot Minecraft, access your host, or receive any host-local settings. The
-optional `scripts/publish-github.sh` helper is retained for initial publication
+GitHub Actions validates configuration and builds/publishes the client pack.
+It does not deploy or boot Minecraft, access your host, or receive host-local
+settings. The optional `scripts/publish-github.sh` helper is retained for initial publication
 of a **separate private copy**, not for operating this existing repository.
 
 ## Upstream documentation

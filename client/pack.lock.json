@@ -1,0 +1,49 @@
+{
+  "name": "Minecraft Server Client - Distant Horizons",
+  "version": "1.0.0",
+  "minecraft": "26.4.1",
+  "fabric_loader": "0.20.1",
+  "java": 25,
+  "mods": [
+    {
+      "project": "fabric-api",
+      "project_id": "P7dR8mSH",
+      "version": "0.170.1+26.4.1",
+      "version_id": "PBs6hru1",
+      "release_type": "release",
+      "source": "https://modrinth.com/mod/fabric-api/version/PBs6hru1"
+    },
+    {
+      "project": "distanthorizons",
+      "project_id": "uCdwusMi",
+      "version": "3.5.0-26.4.1",
+      "version_id": "uKIztHql",
+      "release_type": "release",
+      "source": "https://modrinth.com/mod/distanthorizons/version/uKIztHql"
+    },
+    {
+      "project": "sodium",
+      "project_id": "AANobbMI",
+      "version": "mc26.4-0.9.4-fabric",
+      "version_id": "Q5eO2uNw",
+      "release_type": "release",
+      "source": "https://modrinth.com/mod/sodium/version/Q5eO2uNw"
+    },
+    {
+      "project": "ferrite-core",
+      "project_id": "uXXizFIs",
+      "version": "9.0.0-fabric",
+      "version_id": "d5ddUdiB",
+      "release_type": "release",
+      "source": "https://modrinth.com/mod/ferrite-core/version/d5ddUdiB"
+    },
+    {
+      "project": "modmenu",
+      "project_id": "mOgUt4GM",
+      "version": "22.0.0-rc.3",
+      "version_id": "YGfRZrvk",
+      "release_type": "beta",
+      "source": "https://modrinth.com/mod/modmenu/version/YGfRZrvk"
+    }
+  ]
+}

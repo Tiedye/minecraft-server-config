@@ -47,3 +47,12 @@ usernamecache.json
 __pycache__/
 *.py[cod]
 .DS_Store
+
+# Client build output and local game state.
+/client/dist/
+/client/instance/
+/client/.minecraft/
+*.mrpack
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm

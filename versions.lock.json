@@ -44,6 +44,14 @@
       "version_id": "bxJB76HB",
       "release_type": "release",
       "source": "https://modrinth.com/mod/chunky/version/bxJB76HB"
+    },
+    {
+      "project": "distanthorizons",
+      "project_id": "uCdwusMi",
+      "version": "3.5.0-26.4.1",
+      "version_id": "uKIztHql",
+      "release_type": "release",
+      "source": "https://modrinth.com/mod/distanthorizons/version/uKIztHql"
     }
   ],
   "optional_mods": [

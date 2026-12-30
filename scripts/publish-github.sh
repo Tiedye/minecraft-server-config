@@ -40,7 +40,11 @@ git add -- .gitignore .gitattributes .env.example compose.yaml README.md \
   versions.lock.json mods/base.txt mods/c2me.txt \
   scripts/mc scripts/backup.sh scripts/publish-github.sh scripts/verify-versions.py \
   scripts/check.sh tests/test_repository.py tests/test_compose.py \
-  docs/OPERATIONS.md docs/VALIDATION.md .github/workflows/validate.yml
+  docs/OPERATIONS.md docs/VALIDATION.md .github/workflows/validate.yml \
+  docs/DISTANT_HORIZONS.md client/README.md client/RELEASE-NOTES.md \
+  client/pack.lock.json client/build.py client/overrides/CLIENT-README.txt \
+  client/overrides/config/modmenu.json tests/test_client_pack.py \
+  .github/workflows/client-pack.yml
 # Preserve execute bits even when extracted on a filesystem that dropped them.
 git update-index --chmod=+x scripts/mc scripts/backup.sh scripts/publish-github.sh \
   scripts/verify-versions.py scripts/check.sh
