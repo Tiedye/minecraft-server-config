@@ -1,0 +1,66 @@
+# Starting this configuration accepts the Minecraft EULA by default.
+# Read https://www.minecraft.net/eula before starting; MC_EULA=FALSE prevents startup.
+name: minecraft-fabric-server
+
+services:
+  mc:
+    image: "${MC_IMAGE:-itzg/minecraft-server:java25}"
+    restart: unless-stopped
+    stop_grace_period: 3m
+    mem_limit: "${MC_CONTAINER_MEMORY:-8g}"
+    ports:
+      - "${MC_BIND_ADDRESS:-0.0.0.0}:${MC_PORT:-25565}:25565/tcp"
+    environment:
+      EULA: "${MC_EULA:-TRUE}"
+      TYPE: "FABRIC"
+      # Upgrade the game, loader and mod lock together, never independently.
+      VERSION: "26.4.1"
+      FABRIC_LOADER_VERSION: "0.20.1"
+      FABRIC_LAUNCHER_VERSION: "2.0.1"
+      MODRINTH_PROJECTS: |-
+        @/opt/minecraft-mods/base.txt
+        ${MC_EXTRA_MODRINTH_PROJECTS:-}
+      # All known required mod dependencies are explicitly pinned in base.txt.
+      MODRINTH_DOWNLOAD_DEPENDENCIES: "none"
+      INIT_MEMORY: "${MC_INIT_MEMORY:-2G}"
+      MAX_MEMORY: "${MC_MAX_MEMORY:-6G}"
+      TZ: "${MC_TZ:-Etc/UTC}"
+      UID: "${MC_UID:-1000}"
+      GID: "${MC_GID:-1000}"
+      SERVER_PORT: "25565"
+      ONLINE_MODE: "TRUE"
+      ENABLE_WHITELIST: "${MC_ENABLE_WHITELIST:-TRUE}"
+      ENFORCE_WHITELIST: "${MC_ENABLE_WHITELIST:-TRUE}"
+      WHITELIST: "${MC_WHITELIST:-}"
+      OPS: "${MC_OPS:-}"
+      EXISTING_WHITELIST_FILE: "MERGE"
+      EXISTING_OPS_FILE: "MERGE"
+      MOTD: "${MC_MOTD:-Fabric survival server}"
+      MAX_PLAYERS: "${MC_MAX_PLAYERS:-20}"
+      DIFFICULTY: "${MC_DIFFICULTY:-normal}"
+      MODE: "${MC_MODE:-survival}"
+      PVP: "${MC_PVP:-TRUE}"
+      VIEW_DISTANCE: "${MC_VIEW_DISTANCE:-10}"
+      SIMULATION_DISTANCE: "${MC_SIMULATION_DISTANCE:-6}"
+      SEED: "${MC_SEED:-}"
+      ENABLE_RCON: "TRUE"
+      # The image generates a random RCON password; do not publish port 25575.
+      ENABLE_QUERY: "FALSE"
+      STOP_DURATION: "120"
+    volumes:
+      - "${MC_DATA_SOURCE:-minecraft-data}:/data"
+      - "./mods:/opt/minecraft-mods:ro"
+    healthcheck:
+      test: ["CMD", "mc-health"]
+      start_period: 3m
+      interval: 30s
+      timeout: 10s
+      retries: 5
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  minecraft-data:

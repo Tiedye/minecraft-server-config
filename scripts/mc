@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# Thin Compose wrapper; COMPOSE_ENV_FILES is inherited from the host shell.
+set -euo pipefail
+ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
+command -v docker >/dev/null 2>&1 || { echo "Docker with Compose is required." >&2; exit 127; }
+exec docker compose --project-directory "$ROOT" -f "$ROOT/compose.yaml" "$@"

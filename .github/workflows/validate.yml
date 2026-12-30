@@ -1,0 +1,27 @@
+name: Validate configuration
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify required validation tools
+        run: |
+          python3 --version
+          docker compose version
+      - name: Shell, unit and Compose configuration checks
+        run: bash scripts/check.sh
+      - name: Verify upstream release metadata on manual runs
+        if: github.event_name == 'workflow_dispatch'
+        run: python3 scripts/verify-versions.py

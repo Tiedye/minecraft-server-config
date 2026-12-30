@@ -1,0 +1,60 @@
+{
+  "checked_on": "2026-12-29",
+  "minecraft": "26.4.1",
+  "java": 25,
+  "fabric_loader": "0.20.1",
+  "fabric_launcher": "2.0.1",
+  "mods": [
+    {
+      "project": "fabric-api",
+      "project_id": "P7dR8mSH",
+      "version": "0.170.1+26.4.1",
+      "version_id": "PBs6hru1",
+      "release_type": "release",
+      "source": "https://modrinth.com/mod/fabric-api/version/PBs6hru1"
+    },
+    {
+      "project": "lithium",
+      "project_id": "gvQqBUqZ",
+      "version": "mc26.4-0.27.1-fabric",
+      "version_id": "8yeb3Imo",
+      "release_type": "release",
+      "source": "https://modrinth.com/mod/lithium/version/8yeb3Imo"
+    },
+    {
+      "project": "ferrite-core",
+      "project_id": "uXXizFIs",
+      "version": "9.0.0-fabric",
+      "version_id": "d5ddUdiB",
+      "release_type": "release",
+      "source": "https://modrinth.com/mod/ferrite-core/version/d5ddUdiB"
+    },
+    {
+      "project": "spark",
+      "project_id": "l6YH9Als",
+      "version": "1.10.203-fabric",
+      "version_id": "oFdLOql0",
+      "release_type": "release",
+      "source": "https://modrinth.com/mod/spark/version/oFdLOql0"
+    },
+    {
+      "project": "chunky",
+      "project_id": "fALzjamp",
+      "version": "1.5.123",
+      "version_id": "bxJB76HB",
+      "release_type": "release",
+      "source": "https://modrinth.com/mod/chunky/version/bxJB76HB"
+    }
+  ],
+  "optional_mods": [
+    {
+      "project": "c2me-fabric",
+      "project_id": "VSNURh3q",
+      "version": "0.4.2-alpha.0.175+26.4.1",
+      "version_id": "vzQuYLE3",
+      "release_type": "alpha",
+      "source": "https://modrinth.com/mod/c2me-fabric/version/vzQuYLE3"
+    }
+  ],
+  "note": "Publication/compatibility metadata was checked; this exact server combination has not been boot-tested. The default Java 25 image tag is mutable; set MC_IMAGE to a digest for image reproducibility."
+}
