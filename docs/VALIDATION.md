@@ -1,6 +1,51 @@
 # Validation record
 
-Prepared December 29, 2026 (America/Toronto).
+## Current deployment status: user-confirmed working
+
+The server owner reports that `client-v1.0.0` imports and launches successfully
+in Prism, joins the deployed server, and receives Distant Horizons LOD streaming.
+The matching server configuration is deployed, and no issues were noticed during
+initial use. These are user-reported runtime results, not tests performed in the
+authoring environment or an assertion of compatibility across all hardware.
+
+The tested client release targets Minecraft 26.4.1, Fabric Loader 0.20.1, and
+Distant Horizons 3.5.0-26.4.1, with the exact client versions in
+`client/pack.lock.json`. Its SHA-256 is:
+
+```text
+014fde1499749c63f6f2a2e22b45bde7395855806bf07d42eb265586f7fc7c6e
+```
+
+The release tag points to `19e34b1d28a06392479b57c2a2ac4848833b9c42`.
+Recording this confirmation does not change the released pack, mod versions,
+Compose configuration, or deployed server. No restart or client reinstall is
+needed for this documentation/release-status update.
+
+### Automated validation completed separately
+
+[Client pack workflow run 52666373828](https://github.com/Tiedye/minecraft-server-config/actions/runs/52666373828)
+passed all 32 tests, including six real Docker Compose configuration checks.
+It also verified the live upstream metadata and downloaded all six client mod
+JARs to check size, SHA-1 and SHA-512 before publishing the pack. Those checks
+cover packaging and download integrity, not gameplay or GPU rendering.
+
+### Scope not established by the deployment report
+
+Backup restoration, sustained load/performance, long-running memory behavior,
+optional C2ME, shaders/Iris, and other client hardware have not been confirmed by
+this report. Do not infer those results from a successful initial deployment.
+Keep the working version set as the baseline for later experiments.
+
+`client/TESTED-SHA256SUMS` records the confirmed pack. Release automation promotes
+only an exact checksum/filename match; future pack versions remain pre-releases
+until their own runtime checks are recorded. Existing release bytes are never
+overwritten by this workflow.
+
+## Historical preparation record
+
+Prepared December 29, 2026 (America/Toronto). The limitations below describe the
+authoring environment at preparation time; the newer CI and deployment results
+above supersede the initial untested status, not those environment limitations.
 
 ## Checked during preparation
 
@@ -83,7 +128,5 @@ integration". No files were uploaded and no commit was created by that attempt.
 After the GitHub app's access was updated, an initial `.gitignore` commit was
 successfully created in the public repository. The same 14 offline checks were
 rerun and passed; the six Docker Compose checks remained skipped locally.
-The prepared configuration, helper scripts, tests and documentation are now
-being published. GitHub Actions is configured to run the real Compose checks;
-its result must be checked separately. This does not establish that Minecraft
-boots successfully or that a client can join.
+The prepared configuration, helper scripts, tests and documentation were then
+published. The newer CI results and runtime confirmation are recorded above.

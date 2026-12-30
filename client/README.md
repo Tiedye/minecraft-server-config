@@ -4,7 +4,11 @@
 
 Download the `.mrpack` asset from [client-v1.0.0](https://github.com/Tiedye/minecraft-server-config/releases/tag/client-v1.0.0).
 Use the **mrpack asset**, not GitHub's automatic source-code ZIP.
-The release is marked **pre-release** until graphical launch/join testing is confirmed.
+The server owner has confirmed successful Prism import/launch, server join and
+Distant Horizons LOD streaming with the matching server configuration deployed.
+This is a user-tested baseline for that setup, not a guarantee for every GPU or
+mod combination. The original pack download is unchanged; see the
+[validation record](../docs/VALIDATION.md).
 
 1. Install [Prism Launcher](https://prismlauncher.org/download/) and sign in with
    your own Minecraft account. Select **Add Instance > Import**, select the
@@ -37,10 +41,10 @@ Shared Fabric API, FerriteCore and DH versions must match the server lock.
 Sodium and Mod Menu are client-only; they are not added to the dedicated server.
 Server-only profiling/pre-generation tools and optional C2ME are not in this pack.
 
-**Iris, shader packs and Voxy are deliberately not included.** Establish a
-working baseline first. A later shader pack must explicitly support the installed
-DH/Iris combination, not just the same Minecraft version. Mod Menu's update
-checker is disabled in the supplied default to avoid drifting from the pack pins.
+**Iris, shader packs and Voxy are deliberately not included.** A later shader
+pack must explicitly support the installed DH/Iris combination, not just the
+same Minecraft version. Mod Menu's update checker is disabled in the supplied
+default to avoid drifting from the pack pins.
 
 ## First-run settings
 
@@ -87,15 +91,22 @@ It never copies a local Minecraft instance or redistributes a mod JAR.
 
 The **Client pack** workflow runs offline/Compose tests, builds using live
 metadata, downloads the six JARs to verify size and both hashes, and uploads a
-CI artifact. Successful pushes to `main` (or manual runs on `main`) then publish
-a `client-v<VERSION>` GitHub pre-release with the mrpack and SHA256SUMS.
+CI artifact. Successful pushes to `main` (or manual runs on `main`) publish
+a `client-v<VERSION>` GitHub release with the mrpack and SHA256SUMS.
+New builds remain pre-releases unless their complete SHA256SUMS file matches
+`client/TESTED-SHA256SUMS`, which records the exact pack confirmed working by
+the server owner. Update that record only after actual launch, join and LOD
+streaming checks; a new version does not inherit the previous version's status.
+
 The publisher refuses to replace an existing release with different bytes.
-Pull-request builds cannot publish releases. Only the publishing job has write
-permission, limited to repository contents; no personal token is required.
+When the bytes match, it can refresh release notes and the pre-release flag
+without moving the tag or replacing assets. Pull-request builds cannot publish
+releases. Only the publishing job has write permission, limited to repository
+contents; no personal token is required.
 
 For changes to mods or bundled defaults: update `pack.lock.json`, bump its pack
 `version`, update shared server pins together, adjust quick-start/release notes,
 and run `bash scripts/check.sh`. Test a graphical launch, server join and actual
 LOD streaming before treating the version as gameplay-tested. CI checks metadata,
 packaging and download integrity; it does **not** run the Minecraft GUI or prove
-GPU/mod compatibility.
+GPU/mod compatibility. The successful user deployment does not change that CI scope.

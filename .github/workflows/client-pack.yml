@@ -63,7 +63,7 @@ jobs:
         with:
           name: prism-client-pack
           path: client/dist
-      - name: Publish an immutable versioned client pre-release
+      - name: Publish pack or update verified release metadata
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
@@ -72,6 +72,12 @@ jobs:
           set -euo pipefail
           version="$(python3 -c 'import json; print(json.load(open("client/pack.lock.json"))["version"])')"
           tag="client-v${version}"
+          # Runtime confirmation applies only to these exact pack bytes/version.
+          # A new or changed pack stays a pre-release until separately tested.
+          prerelease=true
+          if [[ -f client/TESTED-SHA256SUMS ]] && cmp -s client/dist/SHA256SUMS client/TESTED-SHA256SUMS; then
+            prerelease=false
+          fi
           if gh release view "$tag" >/dev/null 2>&1; then
             mkdir -p /tmp/existing-client-pack
             gh release download "$tag" --pattern '*.mrpack' --pattern 'SHA256SUMS' --dir /tmp/existing-client-pack
@@ -81,9 +87,11 @@ jobs:
                 exit 1
               }
             done
-            echo "Existing $tag is identical; nothing to publish."
+            # Refresh metadata only; preserve the existing assets and release tag.
+            gh release edit "$tag" --notes-file client/RELEASE-NOTES.md --prerelease="$prerelease"
+            echo "Existing $tag bytes unchanged; release notes/status updated."
           else
             gh release create "$tag" client/dist/*.mrpack client/dist/SHA256SUMS \
               --target "$GITHUB_SHA" --title "Distant Horizons client ${version}" \
-              --notes-file client/RELEASE-NOTES.md --prerelease
+              --notes-file client/RELEASE-NOTES.md --prerelease="$prerelease"
           fi

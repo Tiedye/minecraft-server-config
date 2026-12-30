@@ -15,13 +15,17 @@ Distant Horizons **3.5.0-26.4.1** is now part of the server's pinned base mods.
 The [client folder](client/README.md) contains the matching client pack,
 Prism installation instructions and a reproducible `.mrpack` builder. Download
 [client-v1.0.0](https://github.com/Tiedye/minecraft-server-config/releases/tag/client-v1.0.0)
-from GitHub Releases and import its mrpack in Prism. The initial client pack is
-a pre-release pending a real graphical launch/join test.
+from GitHub Releases and import its mrpack in Prism. The server owner has
+confirmed successful Prism launch, server join and DH streaming with this
+configuration deployed. See the [validation record](docs/VALIDATION.md) for
+scope; the original pack and its pinned versions are unchanged.
 
-**Already running this server?** Follow the [DH rollout guide](docs/DISTANT_HORIZONS.md):
-back up before pulling, then use `docker compose up -d --force-recreate mc`.
-A changed mod manifest alone does not restart an existing container.
-All host-local settings and persistent storage remain unchanged.
+**Already running this server?** Follow the [DH rollout guide](docs/DISTANT_HORIZONS.md)
+when adding DH for the first time: back up before pulling, then use
+`docker compose up -d --force-recreate mc`. A changed mod manifest alone does
+not restart an existing container. All host-local settings and persistent
+storage remain unchanged. The later validation/release-status update alone
+requires no server restart or client reinstall.
 
 ## Start
 
@@ -122,8 +126,9 @@ selectors. `versions.lock.json` records human-readable versions and upstream
 links. The image reads the listing file and downloads the JARs into `/data/mods`.
 No Minecraft or third-party mod binaries are redistributed in this repository.
 
-The exact combined server has **not been boot-tested in the authoring environment**.
-See [validation](docs/VALIDATION.md) for what was and was not checked.
+The owner has confirmed the deployed server/client setup works. It has **not
+been boot-tested in the authoring environment**. See [validation](docs/VALIDATION.md)
+for the distinction between user-reported gameplay checks and automated tests.
 
 ### Optional C2ME
 
