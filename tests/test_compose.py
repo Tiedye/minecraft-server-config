@@ -41,7 +41,8 @@ class ComposeTests(unittest.TestCase):
         self.assertEqual(service["environment"]["VERSION"], "26.4.1")
         self.assertEqual(service["environment"]["ENABLE_WHITELIST"].upper(), "TRUE")
         self.assertEqual(len(service["ports"]), 1)
-        self.assertEqual(service["mem_limit"], 8 * 1024**3)
+        # Compose versions serialize byte counts as either JSON strings or numbers.
+        self.assertEqual(int(service["mem_limit"]), 8 * 1024**3)
 
     def test_host_port_and_memory_override(self):
         service = self.render({"MC_PORT": "25570", "MC_BIND_ADDRESS": "127.0.0.1",
@@ -50,7 +51,7 @@ class ComposeTests(unittest.TestCase):
         self.assertEqual(service["ports"][0]["host_ip"], "127.0.0.1")
         self.assertEqual(service["ports"][0]["target"], 25565)
         self.assertEqual(service["environment"]["MAX_MEMORY"], "4G")
-        self.assertEqual(service["mem_limit"], 6 * 1024**3)
+        self.assertEqual(int(service["mem_limit"]), 6 * 1024**3)
 
     def test_external_file_and_shell_precedence(self):
         with tempfile.TemporaryDirectory() as td:
