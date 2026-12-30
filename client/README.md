@@ -30,6 +30,7 @@ packwiz or manual JAR downloads are required for players.
 | Sodium | mc26.4-0.9.4-fabric |
 | FerriteCore | 9.0.0-fabric |
 | Mod Menu | 22.0.0-rc.3 (**beta**) |
+| Text Placeholder API | 3.3.0+26.4 (Mod Menu dependency) |
 
 Exact upstream project/version IDs and source links are in `pack.lock.json`.
 Shared Fabric API, FerriteCore and DH versions must match the server lock.
@@ -85,7 +86,7 @@ It never copies a local Minecraft instance or redistributes a mod JAR.
 ## Releases and verification
 
 The **Client pack** workflow runs offline/Compose tests, builds using live
-metadata, downloads the five JARs to verify size and both hashes, and uploads a
+metadata, downloads the six JARs to verify size and both hashes, and uploads a
 CI artifact. Successful pushes to `main` (or manual runs on `main`) then publish
 a `client-v<VERSION>` GitHub pre-release with the mrpack and SHA256SUMS.
 The publisher refuses to replace an existing release with different bytes.

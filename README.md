@@ -12,7 +12,7 @@ by default (`MC_EULA=TRUE`). Read and accept it before running the server. Set
 ## Distant Horizons and the Prism client pack
 
 Distant Horizons **3.5.0-26.4.1** is now part of the server's pinned base mods.
-The [client folder](client/README.md) contains the matching five-mod client pack,
+The [client folder](client/README.md) contains the matching client pack,
 Prism installation instructions and a reproducible `.mrpack` builder. Download
 [client-v1.0.0](https://github.com/Tiedye/minecraft-server-config/releases/tag/client-v1.0.0)
 from GitHub Releases and import its mrpack in Prism. The initial client pack is

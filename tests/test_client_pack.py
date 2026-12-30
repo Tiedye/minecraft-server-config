@@ -43,7 +43,7 @@ class ClientPackTests(unittest.TestCase):
 
     def test_only_intended_mods(self):
         self.assertEqual({m["project"] for m in LOCK["mods"]},
-                         {"fabric-api", "distanthorizons", "sodium", "ferrite-core", "modmenu"})
+                         {"fabric-api", "distanthorizons", "sodium", "ferrite-core", "modmenu", "placeholder-api"})
         self.assertEqual(LOCK["java"], 25)
 
     def test_mrpack_index(self):
@@ -51,7 +51,7 @@ class ClientPackTests(unittest.TestCase):
         self.assertEqual(index["formatVersion"], 1)
         self.assertEqual(index["dependencies"], {"minecraft": SERVER["minecraft"],
                                                 "fabric-loader": SERVER["fabric_loader"]})
-        self.assertEqual(len(index["files"]), 5)
+        self.assertEqual(len(index["files"]), 6)
         for file in index["files"]:
             self.assertEqual(file["env"]["server"], "unsupported")
             self.assertEqual(set(file["hashes"]), {"sha1", "sha512"})

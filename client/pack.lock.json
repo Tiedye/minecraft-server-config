@@ -44,6 +44,14 @@
       "version_id": "YGfRZrvk",
       "release_type": "beta",
       "source": "https://modrinth.com/mod/modmenu/version/YGfRZrvk"
+    },
+    {
+      "project": "placeholder-api",
+      "project_id": "eXts2L7r",
+      "version": "3.3.0+26.4",
+      "version_id": "JQNA7QrS",
+      "release_type": "release",
+      "source": "https://modrinth.com/mod/placeholder-api/version/JQNA7QrS"
     }
   ]
 }
